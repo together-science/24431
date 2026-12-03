@@ -13,7 +13,7 @@ public class Launcher {
     PIDFCoefficients c;
 
     private static final long SERVO_DELAY = 500;
-    private static final long SPINUP_DELAY = 1500;
+    private static final long SPINUP_DELAY = 3000;
     private static final long SPINDOWN_AFTER_DELAY = 100;
 //    private static final long SPINUP_AFTER_INTAKE_DELAY = 3500;
     private Servo left = null;
@@ -140,7 +140,7 @@ try {
         if (this.noWheel()) {
             return;
         }
-        power = Math.min(power + 0.05, 1.0);
+        power = Math.min(power + 0.02, 1.0);
         if (Math.abs(getPower()) > 0) {
             spinUp(); // Ask drivers if they would like cannon to start when they change power
         }
@@ -149,7 +149,7 @@ try {
         if (this.noWheel()) {
             return;
         }
-        power = Math.max(power -0.05, 0.05);
+        power = Math.max(power -0.02, 0.05);
         if (Math.abs(getPower()) > 0) {
             spinUp(); // Ask drivers if they would like cannon to start when they change power
         }
