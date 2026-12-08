@@ -19,7 +19,7 @@ public class Generic extends BaseTeleOpBiobuzz {
 //        }
 //        if (runtime.milliseconds() - intakeTimer.milliseconds() > 2500) {
 //            devices.intake.reverse();
-//        }
+//
 
         if (intakeOff) {
             devices.intake.on();

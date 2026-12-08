@@ -70,7 +70,6 @@ public class ScorpChassisPinpoint extends ScorpChassisOdometry {
     }
 
     public Position getPosition() {
-        //
         pinpoint.update();
         if (pinpoint == null) {
             Position p = new Position();
