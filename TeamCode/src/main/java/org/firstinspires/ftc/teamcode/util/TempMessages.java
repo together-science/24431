@@ -1,5 +1,10 @@
 package org.firstinspires.ftc.teamcode.util;
 
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 import java.util.ArrayList;
 import java.util.stream.Collectors;
 
@@ -32,5 +37,12 @@ public class TempMessages {
                 .map((TempMessageEntry e)-> e.msg)
                 .toArray(String[]::new);
         return result;
+    }
+
+    public void display(Telemetry tel) {
+        for (String s : getAllCurrent()) {
+            tel.addData("Temp:", s);
+        }
+        tel.update();
     }
 }

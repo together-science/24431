@@ -2,14 +2,15 @@ package org.firstinspires.ftc.teamcode.devices.biobuzz;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 
+import org.firstinspires.ftc.teamcode.ScorpionLinearOpMode;
 import org.firstinspires.ftc.teamcode.teleop.BaseTeleOp;
 
 public class Intake {
     private CRServo intakeServo = null;
     private static final double SPEED = 1.0;
-    private final BaseTeleOp op;
+    private final ScorpionLinearOpMode op;
 
-    Intake(BaseTeleOp op, String leftName) {
+    Intake(ScorpionLinearOpMode op, String leftName) {
         this.op = op;
     try {
         intakeServo = op.hardwareMap.get(CRServo.class, leftName);

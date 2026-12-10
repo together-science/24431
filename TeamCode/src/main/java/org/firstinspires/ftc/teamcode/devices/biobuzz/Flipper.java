@@ -2,16 +2,17 @@ package org.firstinspires.ftc.teamcode.devices.biobuzz;
 
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.ScorpionLinearOpMode;
 import org.firstinspires.ftc.teamcode.teleop.BaseTeleOp;
 
 public class Flipper {
     private Servo flipperServo = null;
     private static final double OPEN = -1.0;
     private static final double CLOSED = 1.0;
-    private final BaseTeleOp op;
+    private final ScorpionLinearOpMode op;
     private Thread thread;
 
-    Flipper(BaseTeleOp op, String flipperName) {
+    Flipper(ScorpionLinearOpMode op, String flipperName) {
         this.op = op;
 
         try {

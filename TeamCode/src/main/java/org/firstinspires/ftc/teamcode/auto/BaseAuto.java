@@ -29,6 +29,7 @@ public abstract class BaseAuto extends ScorpionLinearOpMode {
         telemetry.update();
 
         while (opModeInInit()) sleep(50);
+
         try {
             autoStart();
             auto();

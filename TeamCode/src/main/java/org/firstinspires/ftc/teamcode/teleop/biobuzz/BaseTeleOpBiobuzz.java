@@ -23,9 +23,9 @@ public abstract class BaseTeleOpBiobuzz extends BaseTeleOp {
     protected ActionButton toggleActionButton = new ActionButton(() -> gamepad1.a && !gamepad1.options);
     protected ActionButton openFlipperActionButton = new ActionButton(() -> gamepad1.dpad_up);
     protected ActionButton closeFlipperActionButton = new ActionButton(() -> gamepad1.y && !gamepad1.options);
-    protected ActionButton intakeOnActionButton = new ActionButton(() -> gamepad1.dpad_left);
+    protected ActionButton intakeOnActionButton = new ActionButton(() -> gamepad1.dpad_down);
     protected ActionButton intakeReverseActionButton = new ActionButton(() -> gamepad1.dpad_right);
-    protected ActionButton intakeOffActionButton = new ActionButton(() -> gamepad1.dpad_down);
+    protected ActionButton intakeOffActionButton = new ActionButton(() -> gamepad1.dpad_left);
     protected ActionButton launcherMorePowerActionButton = new ActionButton(() -> gamepad1.y);
     protected ActionButton launcherLessPowerActionButton = new ActionButton(() -> gamepad1.x);
 
@@ -54,6 +54,7 @@ public abstract class BaseTeleOpBiobuzz extends BaseTeleOp {
 
     protected void tele() {
         devices.reset();
+        devices.intake.on();
         //chassis.cameraInit();
         super.tele();
     }

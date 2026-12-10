@@ -21,9 +21,9 @@ public class Generic extends BaseTeleOpBiobuzz {
 //            devices.intake.reverse();
 //
 
-        if (intakeOff) {
+        if (intakeOn) {
             devices.intake.on();
-        } else if (intakeOn) {
+        } else if (intakeOff) {
             devices.intake.off();
         } else if (intakeReverse) {
             devices.intake.reverse();

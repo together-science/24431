@@ -53,10 +53,7 @@ public abstract class BaseTeleOp extends ScorpionLinearOpMode {
             // add the elapsed game time
             telemetry.addData("Base", "Run Time:  " + runtime);
             telemetry.addData("Base", "Iterations: " + (++iterations));
-            for (String s : tms.getAllCurrent()) {
-                telemetry.addData("Temp:", s);
-            }
-            telemetry.update();
+            tms.display(telemetry);
         }
     }
 

@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.ScorpionLinearOpMode;
 import org.firstinspires.ftc.teamcode.teleop.BaseTeleOp;
 
 public class Launcher {
@@ -18,12 +19,12 @@ public class Launcher {
 //    private static final long SPINUP_AFTER_INTAKE_DELAY = 3500;
     private Servo left = null;
     private Servo right = null;
-    private BaseTeleOp op;
+    private ScorpionLinearOpMode op;
     private double power;
     private Thread spinDownThread = null;
     private Thread spinUpThread = null;
 
-    Launcher(BaseTeleOp op, String wheelName, String leftName, String rightName,
+    Launcher(ScorpionLinearOpMode op, String wheelName, String leftName, String rightName,
              double power,
              DcMotorSimple.Direction direction, PIDFCoefficients c) {
 try {
@@ -163,34 +164,52 @@ try {
             throw new RuntimeException();
 //            return;
         }
+        op.tms.add("fire: entering fire");
         if (!noWheel() && getPower() == 0) {
-            new Thread(()->{
-                spinUp();
-                op.tms.add("Spinup delay ...");
-                op.sleep(SPINUP_DELAY);
-                fire();
-            }).start();
-            return;
+            spinUp();
+            op.tms.add("fire: spinning up");
+            op.tms.display(op.telemetry);
+            op.sleep(SPINUP_DELAY);
         }
 
         final double firePosition = -1.0;
         final double restPosition = 1.0;
         if(left != null) {
-            op.tms.add("Firing servos");
+            op.tms.add("fire: Firing servos");
+            op.tms.display(op.telemetry);
             left.setPosition(firePosition);
             right.setPosition(-firePosition);
         }
-        new Thread(()->{
-            op.tms.add("Trigger reset thread sleeping");
-            op.sleep(SERVO_DELAY);
+        Thread t = new Thread(()->{
+            op.tms.add("fire: waiting for trigger completion");
+            op.tms.display(op.telemetry);
+            op.sleep(2000);
+
             if(left != null) {
-                op.tms.add("Trigger reset starting");
                 left.setPosition(restPosition);
                 right.setPosition(-restPosition);
-                op.tms.add("Trigger reset complete");
             }
             spinDownAfterDelay();
-        }).start();
+            op.tms.add("fire: waiting for trigger reset");
+            op.tms.display(op.telemetry);
+            op.sleep(2000);
+            op.tms.add("fire: end of trigger thread");
+            op.tms.display(op.telemetry);
+        });
+        t.start();
+
+        // if in auto, wait for the thread to finish
+        if (op.isAuto()) {
+            try {
+                op.tms.add("Waiting for reset thread");
+                op.tms.display(op.telemetry);
+                t.join();
+                op.tms.add("fire: thread joined");
+                op.tms.display(op.telemetry);
+            } catch(Exception ignored) {
+                // noop
+            }
+        }
     }
 
     public void rawFire() {
