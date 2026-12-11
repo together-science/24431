@@ -31,6 +31,7 @@ public class Flipper {
             thread.interrupt();
             thread = null;
         }
+        op.tms.add("Flipper:in open");
         flipperServo.setPosition(OPEN);
     }
 
@@ -43,6 +44,7 @@ public class Flipper {
             thread.interrupt();
             thread = null;
         }
+        op.tms.add("Flipper:in close");
         flipperServo.setPosition(CLOSED);
     }
 
@@ -57,18 +59,19 @@ public class Flipper {
         }
 
         thread = new Thread(()->{
-            open();
             try {
                 do {
+                    op.tms.add("Flipper:before open");
                     flipperServo.setPosition(OPEN);
                     //noinspection BusyWait
                     Thread.sleep(1000);
+                    op.tms.add("Flipper:before close");
                     flipperServo.setPosition(CLOSED);
                     //noinspection BusyWait
                     Thread.sleep(1000);
                 } while (true);
             } catch (InterruptedException ex) {
-                op.tms.add("Flipper thread exception:"+ex.getMessage());
+                op.tms.add("Flipper thread stopped");
             }
         });
         thread.start();
@@ -84,6 +87,7 @@ public class Flipper {
             return;
         }
 
+        op.tms.add("Flipper: interrupting thread");
         thread.interrupt();
         thread = null;
         close();

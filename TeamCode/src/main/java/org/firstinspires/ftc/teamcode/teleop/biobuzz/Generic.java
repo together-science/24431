@@ -31,7 +31,7 @@ public class Generic extends BaseTeleOpBiobuzz {
 
         if (toggleFlipper) {
             devices.flipper.toggle();
-        } else if (gamepad1.a) {
+        } else if (openFlipper) {
             devices.flipper.open();
         } else if (closeFlipper) {
             devices.flipper.close();
