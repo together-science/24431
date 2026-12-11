@@ -12,13 +12,8 @@ public class BioShoot extends BaseAutoBiobuzz {
             tms.add("Tried to fire but lowkey just didn't feel like it", 1000);
         }
         sleep(200);
-        chassis.strafeTo(102, -3, ScorpChassisBase.DRIVE_SPEED_FAST);
-//        try {
-//            chassis.turnToDegrees(-75, ScorpChassisBase.DRIVE_SPEED_SLOW);
-//        } catch (Exception e) {
-//            tms.add("Tried to turn but lowkey just didn't feel like it", 1000);
-//        }
-        chassis.strafeTo(107, 45, ScorpChassisBase.DRIVE_SPEED_NORMAL);
+        chassis.strafeTo(12, 0, ScorpChassisBase.DRIVE_SPEED_FAST);
+//        chassis.strafeTo(107, 45, ScorpChassisBase.DRIVE_SPEED_NORMAL);
     }
 }
 // X = Forward, Y = Left

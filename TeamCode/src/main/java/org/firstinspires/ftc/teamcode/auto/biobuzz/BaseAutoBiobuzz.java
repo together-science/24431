@@ -11,6 +11,7 @@ public abstract class BaseAutoBiobuzz extends BaseAuto {
     }
     @Override
     protected void autoInit() {
+        super.autoInit();
         devices = new Devices(this);
     }
 }
