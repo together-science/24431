@@ -8,10 +8,9 @@ import org.firstinspires.ftc.teamcode.chassis.ScorpChassisBase;
 public class TestGM extends BaseAutoBiobuzz {
     @Override
     protected void auto() {
-        chassis.strafeTo(12, 0, ScorpChassisBase.DRIVE_SPEED_NORMAL);
-        sleep(5000);
         chassis.strafeTo(12, 12, ScorpChassisBase.DRIVE_SPEED_NORMAL);
         sleep(5000);
+
         chassis.strafeTo(0, 12, ScorpChassisBase.DRIVE_SPEED_NORMAL);
         sleep(5000);
         chassis.strafeTo(0, 0, ScorpChassisBase.DRIVE_SPEED_NORMAL);

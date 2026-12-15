@@ -13,5 +13,7 @@ public abstract class BaseAutoBiobuzz extends BaseAuto {
     protected void autoInit() {
         super.autoInit();
         devices = new Devices(this);
+        devices.launcher.reset();
+
     }
 }

@@ -30,7 +30,7 @@ public class Launcher {
 try {
     this.wheel = op.hardwareMap.get(DcMotorEx.class, wheelName);
     this.wheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-    this.wheel.setVelocity(power);
+    this.wheel.setVelocity(0);
     this.c = c;
     this.op = op;
     this.power = power;
@@ -192,7 +192,7 @@ try {
             spinDownAfterDelay();
             op.tms.add("fire: waiting for trigger reset");
             op.tms.display(op.telemetry);
-            op.sleep(2000);
+            op.sleep(3000);
             op.tms.add("fire: end of trigger thread");
             op.tms.display(op.telemetry);
         });

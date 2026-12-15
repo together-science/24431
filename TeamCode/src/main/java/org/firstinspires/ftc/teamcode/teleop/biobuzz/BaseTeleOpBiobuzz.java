@@ -56,6 +56,7 @@ public abstract class BaseTeleOpBiobuzz extends BaseTeleOp {
     protected void tele() {
         devices.reset();
         devices.intake.on();
+        devices.launcher.reset();
         //chassis.cameraInit();
         super.tele();
     }
