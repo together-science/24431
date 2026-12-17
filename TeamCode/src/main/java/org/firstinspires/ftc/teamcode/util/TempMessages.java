@@ -29,14 +29,20 @@ public class TempMessages {
     }
 
     public String[] getAllCurrent() {
-        long now = System.currentTimeMillis();
-        msgs = msgs.stream()
-                .filter((TempMessageEntry e) -> e.expires > now)
-                .collect(Collectors.toCollection(ArrayList::new));
-        String[] result = msgs.stream()
-                .map((TempMessageEntry e)-> e.msg)
-                .toArray(String[]::new);
+        String[] result = new String[0];
+        try {
+            long now = System.currentTimeMillis();
+            msgs = msgs.stream()
+                    .filter((TempMessageEntry e) -> e.expires > now)
+                    .collect(Collectors.toCollection(ArrayList::new));
+            result = msgs.stream()
+                    .map((TempMessageEntry e) -> e.msg)
+                    .toArray(String[]::new);
+        } catch (Exception e) {
+            result = new String[] {"Exception in tms: "+e.getMessage()};
+        }
         return result;
+
     }
 
     public void display(Telemetry tel) {

@@ -13,36 +13,30 @@ public class Launcher {
     private DcMotorEx wheel = null;
     PIDFCoefficients c;
 
-    private static final long SERVO_DELAY = 500;
     private static final long SPINUP_DELAY = 3000;
     private static final long SPINDOWN_AFTER_DELAY = 100;
-//    private static final long SPINUP_AFTER_INTAKE_DELAY = 3500;
     private Servo left = null;
     private Servo right = null;
     private ScorpionLinearOpMode op;
     private double power;
     private Thread spinDownThread = null;
-    private Thread spinUpThread = null;
+    private Thread resetThread = null;
 
     Launcher(ScorpionLinearOpMode op, String wheelName, String leftName, String rightName,
              double power,
              DcMotorSimple.Direction direction, PIDFCoefficients c) {
-try {
-    this.wheel = op.hardwareMap.get(DcMotorEx.class, wheelName);
-    this.wheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-    this.wheel.setVelocity(0);
-    this.c = c;
-    this.op = op;
-    this.power = power;
-    left = op.hardwareMap.get(Servo.class, leftName);
-    right = op.hardwareMap.get(Servo.class, rightName);
-    if (wheel != null && left != null && right != null) {
-    } else {
-
-    }
-} catch (Exception e) {
-
-}
+            try {
+                this.wheel = op.hardwareMap.get(DcMotorEx.class, wheelName);
+                this.wheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                this.wheel.setVelocity(0);
+                this.c = c;
+                this.op = op;
+                this.power = power;
+                left = op.hardwareMap.get(Servo.class, leftName);
+                right = op.hardwareMap.get(Servo.class, rightName);
+            } catch (Exception ex) {
+                op.tms.add("exception in Launcher constructor: "+ex.getMessage());
+            }
 
         if (wheel != null) {
             wheel.setDirection(direction);
@@ -161,8 +155,11 @@ try {
 
     public void fire() {
         if (this.left == null || this.noWheel()) {
-            throw new RuntimeException();
-//            return;
+            return;
+        }
+        if (resetThread != null) {
+            op.tms.add("fire: fire reset already in progress, aborting");
+            return;
         }
         op.tms.add("fire: entering fire");
         if (!noWheel() && getPower() == 0) {
@@ -180,34 +177,41 @@ try {
             left.setPosition(firePosition);
             right.setPosition(-firePosition);
         }
-        Thread t = new Thread(()->{
-            op.tms.add("fire: waiting for trigger completion");
-            op.tms.display(op.telemetry);
-            op.sleep(2000);
+        resetThread = new Thread(()->{
+            try {
+                op.tms.add("fire: waiting for trigger completion");
+                op.tms.display(op.telemetry);
+                op.sleep(2000);
 
-            if(left != null) {
-                left.setPosition(restPosition);
-                right.setPosition(-restPosition);
+                if (left != null) {
+                    left.setPosition(restPosition);
+                    right.setPosition(-restPosition);
+                }
+                spinDownAfterDelay();
+                op.tms.add("fire: waiting for trigger reset");
+                op.tms.display(op.telemetry);
+                op.sleep(3000);
+                op.tms.add("fire: end of trigger thread");
+                op.tms.display(op.telemetry);
+            }  catch (Exception ex) {
+                op.tms.add("Trigger thread exception: "+ex.getMessage());
             }
-            spinDownAfterDelay();
-            op.tms.add("fire: waiting for trigger reset");
-            op.tms.display(op.telemetry);
-            op.sleep(3000);
-            op.tms.add("fire: end of trigger thread");
-            op.tms.display(op.telemetry);
+            resetThread = null;
         });
-        t.start();
+        resetThread.start();
 
         // if in auto, wait for the thread to finish
         if (op.isAuto()) {
             try {
                 op.tms.add("Waiting for reset thread");
                 op.tms.display(op.telemetry);
-                t.join();
+                resetThread.join();
                 op.tms.add("fire: thread joined");
                 op.tms.display(op.telemetry);
             } catch(Exception ignored) {
                 // noop
+                op.tms.add("fire: exception in resetThread");
+                op.tms.display(op.telemetry);
             }
         }
     }

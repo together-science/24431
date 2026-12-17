@@ -72,6 +72,8 @@ public class Flipper {
                 } while (true);
             } catch (InterruptedException ex) {
                 op.tms.add("Flipper thread stopped");
+            }  catch (Exception ex) {
+                op.tms.add("Flipper thread exception: "+ex.getMessage());
             }
         });
         thread.start();

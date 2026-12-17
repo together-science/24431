@@ -46,9 +46,13 @@ public abstract class BaseTeleOp extends ScorpionLinearOpMode {
         // run until the end of the match (driver presses STOP)
         int iterations = 0;
         while (opModeIsActive()) {
-            readGamepad();
-            teleIteration();
-            doRegularTasks();
+            try {
+                readGamepad();
+                teleIteration();
+                doRegularTasks();
+            } catch (Exception e) {
+                tms.add(e.getMessage());
+            }
 
             // add the elapsed game time
             telemetry.addData("Base", "Run Time:  " + runtime);
