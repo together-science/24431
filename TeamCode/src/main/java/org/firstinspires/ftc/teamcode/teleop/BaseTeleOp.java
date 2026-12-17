@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.ScorpionLinearOpMode;
 import org.firstinspires.ftc.teamcode.chassis.ScorpChassisBase;
 import org.firstinspires.ftc.teamcode.chassis.ScorpChassisOdometry;
+import org.firstinspires.ftc.teamcode.chassis.ScorpChassisPinpoint;
 import org.firstinspires.ftc.teamcode.util.TempMessages;
 import org.firstinspires.ftc.teamcode.util.ThresholdButton;
 

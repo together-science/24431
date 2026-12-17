@@ -37,6 +37,17 @@ public class ScorpChassisOdometry extends ScorpChassisBase {
         camera.getDetection(Arrays.asList(20, 24));
     }
 
+    public void cameraTest() {
+        AprilTagSingleDetection tag;
+        tag = camera.getDetection(Arrays.asList(34, 35, 36, 37));
+        this.op.telemetry.clear();
+        this.op.telemetry.addData("ID: ", tag.id);
+        this.op.telemetry.addData("POSE-X ", tag.ftcPose.x);
+        this.op.telemetry.addData("POSE-Y ", tag.ftcPose.y);
+        this.op.telemetry.addData("POSE-Z ", tag.ftcPose.z);
+        this.op.telemetry.update();
+    }
+
     public ScorpChassisOdometry(LinearOpMode op, String lfName, String rfName, String lbName, String rbName, String imuName) {
         try {
             this.lf = op.hardwareMap.get(DcMotor.class, lfName);
@@ -45,7 +56,7 @@ public class ScorpChassisOdometry extends ScorpChassisBase {
             this.rb = op.hardwareMap.get(DcMotor.class, rbName);
             this.imu = op.hardwareMap.get(IMU.class, imuName);
             this.op = op;
-            //this.camera = new ScorpCamera(op, "Webcam 1");
+            this.camera = new ScorpCamera(op, "Webcam 1");
         } catch (Exception ignored) {
             op.telemetry.addLine("Woah I shouldn't be here, something is off");
             op.telemetry.update();

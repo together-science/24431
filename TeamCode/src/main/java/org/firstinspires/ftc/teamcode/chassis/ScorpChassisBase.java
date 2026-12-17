@@ -35,6 +35,7 @@ public abstract class ScorpChassisBase {
 
 
     public abstract void cameraInit();
+    public abstract void cameraTest();
     // differential movement
     public abstract void startDrive(double speed, double direction, double turnSpeed);
     public abstract void startStrafeAbsolute(double speed, double direction);

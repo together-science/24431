@@ -4,6 +4,11 @@ import static org.firstinspires.ftc.teamcode.util.Position.headingFromRelativePo
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
+
+import java.lang.reflect.Array;
+import java.util.Arrays;
+
 @TeleOp(name="Generic BioBuzz", group="BioBuzz")
 
 public class Generic extends BaseTeleOpBiobuzz {
@@ -11,6 +16,7 @@ public class Generic extends BaseTeleOpBiobuzz {
     ElapsedTime intakeTimer = runtime;
     @Override
     protected void teleIteration() {
+
         // compute what the intakeState should be
 
 //        if (intakeOff) {
