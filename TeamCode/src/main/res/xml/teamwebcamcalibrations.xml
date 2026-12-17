@@ -204,4 +204,29 @@
 
     <!-- ======================================================================================= -->
 
+    <Camera vid="0x0345" pid="0x6366">
+
+        <Calibration
+            size="640 360"
+            focalLength="255.0f, 255.0f"
+            principalPoint="320.0f, 180.0f"
+            distortionCoefficients="0, 0, 0, 0, 0, 0, 0, 0"
+            />
+
+        <Calibration
+            size="1280 720"
+            focalLength="509.0f, 509.0f"
+            principalPoint="640.0f, 360.0f"
+            distortionCoefficients="0, 0, 0, 0, 0, 0, 0, 0"
+            />
+
+        <Calibration
+            size="1920 1080"
+            focalLength="764.0f, 764.0f"
+            principalPoint="960.0f, 540.0f"
+            distortionCoefficients="0, 0, 0, 0, 0, 0, 0, 0"
+            />
+
+    </Camera>
+
 </Calibrations>
