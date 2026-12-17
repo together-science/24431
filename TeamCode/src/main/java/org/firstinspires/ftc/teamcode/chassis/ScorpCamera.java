@@ -42,7 +42,7 @@ public class ScorpCamera {
         // Create the vision portal by using a builder.
         visionPortal = new VisionPortal.Builder()
                 .setCamera(cam)
-                .setCameraResolution(new Size(640, 480))
+                .setCameraResolution(new Size(1280, 720))
                 .addProcessor(aprilTag)
                 .build();
     }
